@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enclaro – Expert CA Assessment (Hard Level)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .screen { display: none; min-height: 100vh; }
+    .screen.active { display: flex; }
+
+    /* ───── THEME TOGGLE ───── */
+    .theme-toggle {
+      position: fixed; top: 16px; right: 16px;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid #cbd5e1; background: #ffffff;
+      color: #1e293b; font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 300; transition: all 0.3s;
+    }
+    .theme-toggle:hover { background: #e2e8f0; }
+
+    /* ───── REGISTRATION ───── */
+    #registration {
+      align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    }
+
+    .reg-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 44px;
+      max-width: 640px;
+      width: 92%;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reg-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444, #8b5cf6, #3b82f6);
+    }
+
+    .logo-area { text-align: center; margin-bottom: 10px; }
+
+    .logo-area h1 {
+      font-size: 32px; font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+
+    .logo-area .subtitle {
+      color: #64748b; font-size: 13px; margin-top: 4px;
+      text-transform: uppercase; letter-spacing: 1.5px;
+    }
+
+    .expert-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      font-size: 11px; font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 12px 0 28px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: #64748b; margin-bottom: 6px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%; padding: 13px 16px;
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 10px; color: #1e293b; font-size: 15px;
+      outline: none; transition: border-color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .form-group input:focus, .form-group select:focus { border-color: #f59e0b; }
+
+    .form-row { display: flex; gap: 16px; }
+    .form-row .form-group { flex: 1; }
+
+    .guidelines {
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 12px; padding: 22px; margin: 24px 0;
+    }
+
+    .guidelines h3 {
+      font-size: 13px; font-weight: 700; color: #d97706;
+      margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .guidelines ul { list-style: none; padding: 0; }
+
+    .guidelines li {
+      font-size: 13px; color: #475569; padding: 5px 0;
+      padding-left: 22px; position: relative; line-height: 1.6;
+    }
+
+    .guidelines li::before {
+      content: "▸"; color: #f59e0b; position: absolute; left: 4px; font-weight: bold;
+    }
+
+    .guidelines li.warning { color: #dc2626; font-weight: 500; }
+    .guidelines li.warning::before { content: "⚠"; color: #dc2626; }
+
+    .camera-section {
+      display: flex; align-items: center; gap: 12px;
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 12px; padding: 16px; margin-bottom: 24px;
+    }
+
+    .camera-section .cam-icon {
+      font-size: 22px; width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      background: #e2e8f0; border-radius: 10px; flex-shrink: 0;
+    }
+
+    .camera-section .cam-text { flex: 1; }
+    .camera-section .cam-text p { font-size: 13px; color: #64748b; }
+    .camera-section .cam-text p strong { color: #1e293b; }
+
+    .cam-status {
+      font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    .cam-status.pending { background: #fef3c7; color: #92400e; }
+    .cam-status.granted { background: #d1fae5; color: #065f46; }
+    .cam-status.denied  { background: #fee2e2; color: #991b1b; }
+
+    .btn-enable-cam {
+      background: #e2e8f0; border: 1px solid #cbd5e1; color: #1e293b;
+      padding: 8px 16px; border-radius: 8px; cursor: pointer;
+      font-size: 12px; font-weight: 600; transition: background 0.2s;
+    }
+
+    .btn-enable-cam:hover { background: #cbd5e1; }
+
+    .btn-start {
+      width: 100%; padding: 15px; font-size: 16px; font-weight: 700;
+      border: none; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff; transition: opacity 0.2s, transform 0.1s;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    .btn-start:hover { opacity: 0.9; }
+    .btn-start:active { transform: scale(0.98); }
+    .btn-start:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* ───── RESUME UPLOAD ───── */
+    .resume-dropzone {
+      border: 2px dashed #cbd5e1; border-radius: 10px;
+      padding: 20px; text-align: center; cursor: pointer;
+      transition: all 0.2s; display: flex; align-items: center;
+      justify-content: center; gap: 10px;
+    }
+    .resume-dropzone:hover { border-color: #f59e0b; background: rgba(245,158,11,0.05); }
+    .resume-dropzone .upload-icon { font-size: 24px; }
+    .resume-dropzone .upload-text { font-size: 13px; color: #64748b; }
+    .resume-dropzone.dragover { border-color: #f59e0b; background: rgba(245,158,11,0.1); }
+
+    .resume-status {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #d1fae5; border: 1px solid #6ee7b7; border-radius: 8px;
+      padding: 10px 16px; font-size: 13px; color: #065f46;
+    }
+    .resume-remove {
+      background: none; border: none; font-size: 18px; cursor: pointer;
+      color: #065f46; padding: 0 4px;
+    }
+
+    /* ───── TEST SCREEN ───── */
+    #testScreen { flex-direction: column; background: #f1f5f9; }
+
+    .test-header {
+      background: #ffffff; border-bottom: 1px solid #cbd5e1;
+      padding: 14px 32px; display: flex;
+      justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    .test-header .brand {
+      font-size: 16px; font-weight: 800; letter-spacing: 1.5px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .test-header .level-badge {
+      font-size: 10px; font-weight: 700; color: #92400e;
+      background: #fef3c7; padding: 4px 10px;
+      border-radius: 6px; text-transform: uppercase; letter-spacing: 1px;
+      margin-left: 12px;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 12px; }
+
+    .timer-box {
+      display: flex; align-items: center; gap: 8px;
+      background: #f8fafc; padding: 8px 16px;
+      border-radius: 10px; border: 1px solid #cbd5e1;
+    }
+
+    .timer-box .clock-icon { font-size: 18px; }
+
+    .timer-box .time {
+      font-size: 20px; font-weight: 700;
+      font-variant-numeric: tabular-nums; color: #d97706;
+    }
+
+    .timer-box.warning .time { color: #f59e0b; animation: pulse 2s infinite; }
+    .timer-box.danger .time  { color: #ef4444; animation: pulse 1s infinite; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .progress-strip { height: 3px; background: #e2e8f0; }
+
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444);
+      transition: width 0.4s ease;
+    }
+
+    .test-body {
+      flex: 1; display: flex; align-items: center;
+      justify-content: center; padding: 32px;
+    }
+
+    .question-card {
+      background: #ffffff; border: 1px solid #cbd5e1;
+      border-radius: 20px; padding: 44px; max-width: 820px;
+      width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+    }
+
+    .q-meta {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 8px;
+    }
+
+    .q-number {
+      font-size: 12px; font-weight: 700; color: #64748b;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    .q-category {
+      font-size: 11px; background: #fef3c7; color: #92400e;
+      padding: 4px 14px; border-radius: 20px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    .q-domain {
+      font-size: 11px; color: #64748b; margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .q-text {
+      font-size: 16px; font-weight: 500; line-height: 1.7;
+      color: #1e293b; margin-bottom: 28px;
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+
+    .option-btn {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 20px; background: #f8fafc;
+      border: 2px solid #cbd5e1; border-radius: 12px;
+      cursor: pointer; transition: all 0.2s; text-align: left;
+    }
+
+    .option-btn:hover { border-color: #f59e0b; background: #fffbeb; }
+
+    .option-btn.selected { border-color: #f59e0b; background: #fef3c7; }
+
+    .option-radio {
+      width: 22px; height: 22px; border: 2px solid #94a3b8;
+      border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .option-btn.selected .option-radio { border-color: #f59e0b; background: #f59e0b; }
+
+    .option-btn.selected .option-radio::after {
+      content: ""; width: 8px; height: 8px; background: #fff; border-radius: 50%;
+    }
+
+    .option-label { font-size: 14px; color: #475569; line-height: 1.5; }
+    .option-btn.selected .option-label { color: #1e293b; font-weight: 500; }
+
+    .q-actions { display: flex; justify-content: flex-end; gap: 12px; }
+
+    .btn-next, .btn-end {
+      padding: 12px 36px; font-size: 14px; font-weight: 700;
+      border: none; border-radius: 10px; cursor: pointer; transition: opacity 0.2s;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    .btn-next { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+    .btn-end { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+    .btn-next:hover, .btn-end:hover { opacity: 0.85; }
+
+    /* Camera PIP */
+    .camera-pip {
+      position: fixed; bottom: 20px; right: 20px;
+      width: 140px; height: 105px; border-radius: 12px;
+      overflow: hidden; border: 2px solid #cbd5e1; z-index: 200; background: #000;
+    }
+
+    .camera-pip video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+    /* ───── CALCULATOR ───── */
+    .calc-toggle {
+      position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+      background: #f59e0b; color: #fff; border: none;
+      padding: 12px 8px; border-radius: 8px 0 0 8px;
+      cursor: pointer; font-size: 16px; z-index: 250;
+      writing-mode: vertical-lr; text-orientation: mixed;
+      box-shadow: -2px 0 12px rgba(0,0,0,0.15);
+      font-weight: 700; transition: background 0.2s;
+    }
+
+    .calc-toggle:hover { background: #d97706; }
+
+    .calc-panel {
+      position: fixed; right: -320px; top: 50%; transform: translateY(-50%);
+      width: 300px; background: #ffffff; border: 1px solid #cbd5e1;
+      border-radius: 16px 0 0 16px; box-shadow: -4px 0 25px rgba(0,0,0,0.1);
+      z-index: 260; transition: right 0.3s ease; padding: 20px;
+    }
+
+    .calc-panel.open { right: 0; }
+
+    .calc-panel h4 {
+      font-size: 13px; font-weight: 700; color: #64748b;
+      margin-bottom: 12px; display: flex; justify-content: space-between;
+      align-items: center; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    .calc-close {
+      background: none; border: none; font-size: 20px; cursor: pointer; color: #94a3b8;
+    }
+
+    .calc-display {
+      width: 100%; padding: 14px; background: #f8fafc;
+      border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 22px; text-align: right; color: #d97706;
+      margin-bottom: 12px; font-family: 'Inter', monospace;
+      min-height: 50px; word-break: break-all;
+    }
+
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .calc-btn {
+      padding: 14px 0; font-size: 16px; font-weight: 600;
+      border: 1px solid #e2e8f0; border-radius: 8px;
+      cursor: pointer; background: #f8fafc; color: #1e293b;
+      transition: background 0.15s;
+    }
+
+    .calc-btn:hover { background: #e2e8f0; }
+    .calc-btn.op { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+    .calc-btn.op:hover { background: #d97706; }
+    .calc-btn.eq { background: #059669; color: white; border-color: #059669; }
+    .calc-btn.eq:hover { background: #047857; }
+    .calc-btn.clear { background: #ef4444; color: white; border-color: #ef4444; }
+    .calc-btn.clear:hover { background: #dc2626; }
+
+    /* ───── TAB WARNING OVERLAY ───── */
+    .tab-warning {
+      display: none; position: fixed; inset: 0;
+      background: rgba(255,255,255,0.97); z-index: 9999;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 16px;
+    }
+
+    .tab-warning.show { display: flex; }
+    .tab-warning .warn-icon { font-size: 60px; }
+    .tab-warning h2 { font-size: 24px; color: #dc2626; font-weight: 700; }
+    .tab-warning p { color: #64748b; font-size: 14px; text-align: center; max-width: 420px; line-height: 1.6; }
+
+    .tab-switch-count {
+      font-size: 12px; color: #92400e; background: #fef3c7;
+      padding: 6px 16px; border-radius: 20px; font-weight: 600;
+    }
+
+    /* ───── ALREADY ATTEMPTED OVERLAY ───── */
+    .attempted-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(255,255,255,0.98); z-index: 10000;
+      align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+    }
+
+    .attempted-overlay.show { display: flex; }
+    .attempted-overlay .lock-icon { font-size: 64px; }
+    .attempted-overlay h2 { font-size: 24px; color: #dc2626; font-weight: 700; }
+    .attempted-overlay p { color: #64748b; font-size: 15px; text-align: center; max-width: 480px; line-height: 1.6; }
+
+    /* ───── END SCREEN ───── */
+    #endScreen {
+      align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    }
+
+    .end-card { text-align: center; max-width: 520px; width: 92%; }
+    .end-card .check-icon { font-size: 64px; margin-bottom: 24px; }
+    .end-card h2 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 12px; }
+    .end-card p { color: #64748b; font-size: 15px; line-height: 1.7; }
+
+    .spinner {
+      display: inline-block; width: 24px; height: 24px;
+      border: 3px solid #cbd5e1; border-top-color: #f59e0b;
+      border-radius: 50%; animation: spin 0.8s linear infinite;
+      margin-right: 8px; vertical-align: middle;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ═══════ DARK MODE ═══════ */
+    body.dark { background: #0f172a; color: #e2e8f0; }
+    body.dark .theme-toggle { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    body.dark .theme-toggle:hover { background: #334155; }
+    body.dark #registration { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); }
+    body.dark .reg-card { background: #1e293b; border-color: #334155; box-shadow: 0 25px 60px rgba(0,0,0,0.5); }
+    body.dark .logo-area .subtitle { color: #94a3b8; }
+    body.dark .form-group label { color: #94a3b8; }
+    body.dark .form-group input, body.dark .form-group select { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    body.dark .form-group input:focus, body.dark .form-group select:focus { border-color: #f59e0b; }
+    body.dark .guidelines { background: #0f172a; border-color: #334155; }
+    body.dark .guidelines h3 { color: #f59e0b; }
+    body.dark .guidelines li { color: #94a3b8; }
+    body.dark .guidelines li.warning { color: #f87171; }
+    body.dark .guidelines li.warning::before { color: #f87171; }
+    body.dark .camera-section { background: #0f172a; border-color: #334155; }
+    body.dark .camera-section .cam-icon { background: #1e293b; }
+    body.dark .camera-section .cam-text p { color: #94a3b8; }
+    body.dark .camera-section .cam-text p strong { color: #e2e8f0; }
+    body.dark .cam-status.pending { background: #78350f; color: #fbbf24; }
+    body.dark .cam-status.granted { background: #064e3b; color: #34d399; }
+    body.dark .cam-status.denied  { background: #7f1d1d; color: #f87171; }
+    body.dark .btn-enable-cam { background: #334155; border-color: #475569; color: #e2e8f0; }
+    body.dark .btn-enable-cam:hover { background: #475569; }
+    body.dark .resume-dropzone { border-color: #334155; }
+    body.dark .resume-dropzone:hover { border-color: #f59e0b; background: rgba(245,158,11,0.05); }
+    body.dark .resume-dropzone .upload-text { color: #94a3b8; }
+    body.dark .resume-status { background: #064e3b; border-color: #065f46; color: #34d399; }
+    body.dark .resume-remove { color: #34d399; }
+
+    body.dark #testScreen { background: #0f172a; }
+    body.dark .test-header { background: #1e293b; border-color: #334155; }
+    body.dark .test-header .level-badge { color: #f59e0b; background: rgba(245,158,11,0.15); }
+    body.dark .timer-box { background: #0f172a; border-color: #334155; }
+    body.dark .timer-box .time { color: #f59e0b; }
+    body.dark .progress-strip { background: #1e293b; }
+    body.dark .question-card { background: #1e293b; border-color: #334155; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+    body.dark .q-number { color: #94a3b8; }
+    body.dark .q-category { background: rgba(245,158,11,0.15); color: #f59e0b; }
+    body.dark .q-domain { color: #64748b; }
+    body.dark .q-text { color: #f1f5f9; }
+    body.dark .option-btn { background: #0f172a; border-color: #334155; }
+    body.dark .option-btn:hover { border-color: #f59e0b; background: rgba(245,158,11,0.05); }
+    body.dark .option-btn.selected { border-color: #f59e0b; background: rgba(245,158,11,0.1); }
+    body.dark .option-radio { border-color: #475569; }
+    body.dark .option-label { color: #cbd5e1; }
+    body.dark .option-btn.selected .option-label { color: #f1f5f9; }
+    body.dark .camera-pip { border-color: #334155; }
+
+    body.dark .calc-toggle { background: #f59e0b; color: #0f172a; }
+    body.dark .calc-panel { background: #1e293b; border-color: #334155; }
+    body.dark .calc-display { background: #0f172a; border-color: #334155; color: #f59e0b; }
+    body.dark .calc-btn { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    body.dark .calc-btn:hover { background: #334155; }
+    body.dark .calc-close { color: #94a3b8; }
+
+    body.dark .tab-warning { background: rgba(15,23,42,0.97); }
+    body.dark .tab-warning h2 { color: #f87171; }
+    body.dark .tab-warning p { color: #94a3b8; }
+    body.dark .tab-switch-count { background: #78350f; color: #fbbf24; }
+    body.dark .attempted-overlay { background: rgba(15,23,42,0.98); }
+    body.dark .attempted-overlay h2 { color: #f87171; }
+    body.dark .attempted-overlay p { color: #94a3b8; }
+
+    body.dark #endScreen { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); }
+    body.dark .end-card h2 { color: #f1f5f9; }
+    body.dark .end-card p { color: #94a3b8; }
+    body.dark .spinner { border-color: #334155; border-top-color: #f59e0b; }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 700px) {
+      .reg-card, .question-card { padding: 24px; }
+      .test-header { padding: 12px 16px; }
+      .test-body { padding: 16px; }
+      .q-text { font-size: 14px; }
+      .option-label { font-size: 13px; }
+      .calc-panel { width: 260px; }
+      .form-row { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+    <span id="themeIcon">&#9790;</span>
+  </button>
+
+  <!-- Already Attempted Overlay -->
+  <div class="attempted-overlay" id="attemptedOverlay">
+    <div class="lock-icon">🔒</div>
+    <h2>Assessment Already Completed</h2>
+    <p>This expert assessment can only be taken once. Our records show this email has already been used. If you believe this is an error, please contact the assessment administrator.</p>
+  </div>
+
+  <!-- ═══════ SCREEN 1: REGISTRATION ═══════ -->
+  <div id="registration" class="screen active">
+    <div class="reg-card">
+      <div class="logo-area">
+        <h1>ENCLARO</h1>
+        <p class="subtitle">Advisory Services</p>
+        <div class="expert-badge">Expert CA Assessment - Hard Level</div>
+      </div>
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="candName" placeholder="Enter your full name" autocomplete="name" />
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="candEmail" placeholder="Enter your professional email" autocomplete="email" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Years of Post-Qualification Experience</label>
+          <select id="candExperience">
+            <option value="" disabled selected>Select experience</option>
+            <option value="No Experience">No Experience (Freshly Qualified)</option>
+            <option value="0-1 years">0–1 Year</option>
+            <option value="1-2 years">1–2 Years</option>
+            <option value="2-3 years">2–3 Years</option>
+            <option value="3-5 years">3–5 Years</option>
+            <option value="5-8 years">5–8 Years</option>
+            <option value="8-12 years">8–12 Years</option>
+            <option value="12+ years">12+ Years</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Primary Specialization</label>
+          <select id="candSpecialization">
+            <option value="" disabled selected>Select area</option>
+            <option value="Audit & Assurance">Audit & Assurance</option>
+            <option value="Taxation (Direct)">Taxation (Direct)</option>
+            <option value="Taxation (Indirect/GST)">Taxation (Indirect/GST)</option>
+            <option value="Corporate Finance & Advisory">Corporate Finance & Advisory</option>
+            <option value="Financial Reporting & Ind AS">Financial Reporting & Ind AS</option>
+            <option value="Forensic & Risk Advisory">Forensic & Risk Advisory</option>
+            <option value="Transfer Pricing">Transfer Pricing</option>
+            <option value="General Practice">General Practice</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Upload Resume (PDF, DOC, DOCX - Max 5MB)</label>
+        <div class="resume-upload" id="resumeUploadArea">
+          <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" style="display:none" onchange="handleResumeSelect(event)" />
+          <div class="resume-dropzone" id="resumeDropzone" onclick="document.getElementById('resumeFile').click()">
+            <span class="upload-icon">📄</span>
+            <span class="upload-text" id="resumeLabel">Click to upload or drag & drop your resume</span>
+          </div>
+          <div class="resume-status" id="resumeStatus" style="display:none">
+            <span class="resume-filename" id="resumeFilename"></span>
+            <button class="resume-remove" onclick="removeResume()">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="guidelines">
+        <h3>⚡ Assessment Instructions - Read Carefully</h3>
+        <ul>
+          <li>You have <strong>30 minutes</strong> to complete the assessment. The test will <strong>auto-submit when the timer expires</strong>. You cannot end the test before the time limit.</li>
+          <li class="warning">You CANNOT go back to a previous question once you click "Next". Read each scenario carefully.</li>
+          <li class="warning">DO NOT switch tabs or leave this window. Tab switching is strictly monitored and will auto-submit your test.</li>
+          <li>Camera access is <strong>mandatory</strong> for proctoring throughout the exam.</li>
+          <li>A calculator is available via the right-side panel during the test.</li>
+          <li class="warning">This assessment can only be attempted ONCE per email ID. Re-attempts are not allowed.</li>
+        </ul>
+      </div>
+
+      <div class="camera-section">
+        <div class="cam-icon">📷</div>
+        <div class="cam-text">
+          <p><strong>Camera Access</strong></p>
+          <p>Required for proctoring verification</p>
+        </div>
+        <span id="camStatus" class="cam-status pending">Pending</span>
+        <button class="btn-enable-cam" id="btnEnableCam" onclick="enableCamera()">Enable</button>
+      </div>
+
+      <button class="btn-start" id="btnStart" disabled onclick="startTest()">
+        Enable camera to begin assessment
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════ SCREEN 2: TEST ═══════ -->
+  <div id="testScreen" class="screen">
+    <div class="test-header">
+      <div style="display:flex;align-items:center;">
+        <div class="brand">ENCLARO</div>
+        <span class="level-badge">Hard Level</span>
+      </div>
+      <div class="header-right">
+        <div class="timer-box" id="timerBox">
+          <span class="clock-icon">⏱</span>
+          <span class="time" id="timerDisplay">30:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+
+    <div class="test-body">
+      <div class="question-card">
+        <div class="q-meta">
+          <span class="q-number" id="qNumber">Question 1 of 25</span>
+          <span class="q-category" id="qCategory">Category</span>
+        </div>
+        <div class="q-domain" id="qDomain">Domain</div>
+        <div class="q-text" id="qText">Loading...</div>
+        <div class="options-list" id="optionsList"></div>
+        <div class="q-actions">
+          <button class="btn-next" id="btnNext" onclick="nextQuestion()">Next Question</button>
+          <button class="btn-end" id="btnEnd" style="display:none" onclick="endTest()">Submit Assessment</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-toggle" id="calcToggle" onclick="toggleCalc()">🧮 Calc</button>
+
+    <div class="calc-panel" id="calcPanel">
+      <h4>Calculator <button class="calc-close" onclick="toggleCalc()">✕</button></h4>
+      <div class="calc-display" id="calcDisplay">0</div>
+      <div class="calc-grid">
+        <button class="calc-btn clear" onclick="calcClear()">C</button>
+        <button class="calc-btn" onclick="calcInput('(')">(</button>
+        <button class="calc-btn" onclick="calcInput(')')">)</button>
+        <button class="calc-btn op" onclick="calcInput('/')">÷</button>
+        <button class="calc-btn" onclick="calcInput('7')">7</button>
+        <button class="calc-btn" onclick="calcInput('8')">8</button>
+        <button class="calc-btn" onclick="calcInput('9')">9</button>
+        <button class="calc-btn op" onclick="calcInput('*')">×</button>
+        <button class="calc-btn" onclick="calcInput('4')">4</button>
+        <button class="calc-btn" onclick="calcInput('5')">5</button>
+        <button class="calc-btn" onclick="calcInput('6')">6</button>
+        <button class="calc-btn op" onclick="calcInput('-')">−</button>
+        <button class="calc-btn" onclick="calcInput('1')">1</button>
+        <button class="calc-btn" onclick="calcInput('2')">2</button>
+        <button class="calc-btn" onclick="calcInput('3')">3</button>
+        <button class="calc-btn op" onclick="calcInput('+')">+</button>
+        <button class="calc-btn" onclick="calcInput('0')">0</button>
+        <button class="calc-btn" onclick="calcInput('00')">00</button>
+        <button class="calc-btn" onclick="calcInput('.')">.</button>
+        <button class="calc-btn eq" onclick="calcEqual()">=</button>
+      </div>
+    </div>
+
+    <div class="camera-pip" id="cameraPip">
+      <video id="pipVideo" autoplay playsinline muted></video>
+    </div>
+
+    <div class="tab-warning" id="tabWarning">
+      <div class="warn-icon">⚠️</div>
+      <h2>Tab Switch Detected!</h2>
+      <p>Switching tabs during this assessment is strictly prohibited. Your test will be auto-submitted if you continue switching tabs.</p>
+      <span class="tab-switch-count" id="tabSwitchMsg">Warning 1</span>
+    </div>
+  </div>
+
+  <!-- ═══════ SCREEN 3: END ═══════ -->
+  <div id="endScreen" class="screen">
+    <div class="end-card">
+      <div class="check-icon">✅</div>
+      <h2 id="endTitle">Submitting your assessment...</h2>
+      <p id="endMsg"><span class="spinner"></span> Processing your responses and generating the expert assessment report.</p>
+    </div>
+  </div>
+
+  <script>
+    // ─── THEME TOGGLE ───
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      document.getElementById("themeIcon").innerHTML = isDark ? "&#9788;" : "&#9790;";
+      localStorage.setItem("expert_theme", isDark ? "dark" : "light");
+    }
+
+    if (localStorage.getItem("expert_theme") === "dark") {
+      document.body.classList.add("dark");
+      document.getElementById("themeIcon").innerHTML = "&#9788;";
+    }
+
+    // ─── CALCULATOR ───
+    let calcStr = "";
+    function toggleCalc() {
+      document.getElementById("calcPanel").classList.toggle("open");
+    }
+    function calcInput(val) {
+      if (calcStr === "0" && val !== ".") calcStr = "";
+      calcStr += val;
+      document.getElementById("calcDisplay").textContent = calcStr;
+    }
+    function calcClear() {
+      calcStr = "";
+      document.getElementById("calcDisplay").textContent = "0";
+    }
+    function calcEqual() {
+      try {
+        const result = Function('"use strict"; return (' + calcStr + ')')();
+        calcStr = String(parseFloat(result.toFixed(8)));
+        document.getElementById("calcDisplay").textContent = calcStr;
+      } catch (e) {
+        document.getElementById("calcDisplay").textContent = "Error";
+        calcStr = "";
+      }
+    }
+
+    // ─── RESUME UPLOAD ───
+    let resumeSessionKey = "rs_" + Date.now() + "_" + Math.random().toString(36).substr(2, 6);
+    let resumeUploaded = false;
+
+    function handleResumeSelect(event) {
+      const file = event.target.files[0];
+      if (file) uploadResume(file);
+    }
+
+    const dropzone = document.getElementById("resumeDropzone");
+    if (dropzone) {
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+      dropzone.addEventListener("dragleave", () => { dropzone.classList.remove("dragover"); });
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        const file = e.dataTransfer.files[0];
+        if (file) uploadResume(file);
+      });
+    }
+
+    async function uploadResume(file) {
+      const allowed = [".pdf", ".doc", ".docx"];
+      const ext = file.name.substring(file.name.lastIndexOf(".")).toLowerCase();
+      if (!allowed.includes(ext)) { alert("Please upload a PDF, DOC, or DOCX file."); return; }
+      if (file.size > 5 * 1024 * 1024) { alert("File size must be under 5MB."); return; }
+
+      const formData = new FormData();
+      formData.append("resume", file);
+      formData.append("sessionKey", resumeSessionKey);
+
+      document.getElementById("resumeLabel").textContent = "Uploading...";
+
+      try {
+        const res = await fetch("/api/upload-resume", { method: "POST", body: formData });
+        const data = await res.json();
+        if (data.success) {
+          resumeUploaded = true;
+          document.getElementById("resumeDropzone").style.display = "none";
+          document.getElementById("resumeStatus").style.display = "flex";
+          document.getElementById("resumeFilename").textContent = "✓ " + data.filename;
+        } else {
+          alert("Upload failed. Please try again.");
+          document.getElementById("resumeLabel").textContent = "Click to upload or drag & drop your resume";
+        }
+      } catch (e) {
+        alert("Upload error. Please try again.");
+        document.getElementById("resumeLabel").textContent = "Click to upload or drag & drop your resume";
+      }
+    }
+
+    function removeResume() {
+      resumeUploaded = false;
+      document.getElementById("resumeDropzone").style.display = "flex";
+      document.getElementById("resumeStatus").style.display = "none";
+      document.getElementById("resumeFile").value = "";
+      document.getElementById("resumeLabel").textContent = "Click to upload or drag & drop your resume";
+    }
+
+    // ─── STATE ───
+    let questions = [];
+    let sessionId = "";
+    let currentIndex = 0;
+    let answers = {};
+    let timerInterval = null;
+    let timeLeft = 30 * 60;
+    let startTime = null;
+    let cameraStream = null;
+    let tabSwitchCount = 0;
+    let testActive = false;
+    const MAX_TAB_SWITCHES = 3;
+
+    // ─── CAMERA ───
+    async function enableCamera() {
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        document.getElementById("camStatus").textContent = "Granted";
+        document.getElementById("camStatus").className = "cam-status granted";
+        document.getElementById("btnEnableCam").style.display = "none";
+        checkStartReady();
+      } catch (e) {
+        document.getElementById("camStatus").textContent = "Denied";
+        document.getElementById("camStatus").className = "cam-status denied";
+        alert("Camera access is required for this proctored assessment. Please allow camera access and try again.");
+      }
+    }
+
+    function checkStartReady() {
+      const camGranted = document.getElementById("camStatus").textContent === "Granted";
+      const btn = document.getElementById("btnStart");
+      if (camGranted) {
+        btn.disabled = false;
+        btn.textContent = "Begin Expert Assessment";
+      }
+    }
+
+    // ─── START TEST ───
+    async function startTest() {
+      const name = document.getElementById("candName").value.trim();
+      const email = document.getElementById("candEmail").value.trim();
+      const experience = document.getElementById("candExperience").value;
+      const specialization = document.getElementById("candSpecialization").value;
+
+      if (!name || !email) {
+        alert("Please enter your name and email address.");
+        return;
+      }
+      if (!email.includes("@")) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+      if (!experience) {
+        alert("Please select your years of experience.");
+        return;
+      }
+      if (!specialization) {
+        alert("Please select your primary specialization.");
+        return;
+      }
+
+      try {
+        const checkRes = await fetch("/api/check-attempt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+        const checkData = await checkRes.json();
+        if (checkData.attempted) {
+          document.getElementById("attemptedOverlay").classList.add("show");
+          return;
+        }
+      } catch (e) {}
+
+      if (localStorage.getItem("expert_attempted_" + email.toLowerCase().trim())) {
+        document.getElementById("attemptedOverlay").classList.add("show");
+        return;
+      }
+
+      const res = await fetch("/api/questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({})
+      });
+      const data = await res.json();
+      questions = data.questions;
+      sessionId = data.sessionId;
+
+      localStorage.setItem("expert_attempted_" + email.toLowerCase().trim(), "true");
+
+      if (cameraStream) {
+        document.getElementById("pipVideo").srcObject = cameraStream;
+      }
+
+      document.getElementById("registration").classList.remove("active");
+      document.getElementById("testScreen").classList.add("active");
+
+      startTime = Date.now();
+      testActive = true;
+      startTimer();
+      renderQuestion();
+    }
+
+    // ─── TIMER ───
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          autoSubmit();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timeLeft / 60);
+      const s = timeLeft % 60;
+      document.getElementById("timerDisplay").textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+
+      const box = document.getElementById("timerBox");
+      box.className = "timer-box";
+      if (timeLeft <= 120) box.classList.add("danger");
+      else if (timeLeft <= 300) box.classList.add("warning");
+    }
+
+    // ─── RENDER QUESTION ───
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      document.getElementById("qNumber").textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      document.getElementById("qCategory").textContent = q.category;
+      document.getElementById("qDomain").textContent = `Domain: ${q.domain}`;
+      document.getElementById("qText").textContent = q.question;
+
+      const progress = ((currentIndex) / questions.length) * 100;
+      document.getElementById("progressFill").style.width = progress + "%";
+
+      const list = document.getElementById("optionsList");
+      list.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const letter = opt.charAt(0);
+        const btn = document.createElement("div");
+        btn.className = "option-btn" + (answers[q.id] === letter ? " selected" : "");
+        btn.innerHTML = `<div class="option-radio"></div><div class="option-label">${opt}</div>`;
+        btn.onclick = () => selectOption(q.id, letter, btn);
+        list.appendChild(btn);
+      });
+
+      const isLast = currentIndex === questions.length - 1;
+      document.getElementById("btnNext").style.display = isLast ? "none" : "inline-block";
+      document.getElementById("btnEnd").style.display = isLast ? "inline-block" : "none";
+    }
+
+    function selectOption(qId, letter, btn) {
+      answers[qId] = letter;
+      document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    // ─── NAVIGATION ───
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function endTest() {
+      if (!confirm("Are you sure you want to submit? You cannot change your answers after submission.")) return;
+      submitTest();
+    }
+
+    function autoSubmit() {
+      alert("Time is up! Your assessment will be submitted automatically.");
+      submitTest();
+    }
+
+    async function submitTest() {
+      testActive = false;
+      clearInterval(timerInterval);
+
+      const timeTaken = Math.round((Date.now() - startTime) / 1000);
+      const name = document.getElementById("candName").value.trim();
+      const email = document.getElementById("candEmail").value.trim();
+      const experience = document.getElementById("candExperience").value;
+      const specialization = document.getElementById("candSpecialization").value;
+
+      document.getElementById("testScreen").classList.remove("active");
+      document.getElementById("endScreen").classList.add("active");
+      document.getElementById("calcPanel").classList.remove("open");
+
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+      }
+
+      try {
+        const res = await fetch("/api/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, answers, timeTaken, tabSwitches: tabSwitchCount, sessionId, experience, specialization, resumeSessionKey })
+        });
+
+        const data = await res.json();
+        document.getElementById("endTitle").textContent = "Assessment Submitted Successfully";
+        document.getElementById("endMsg").innerHTML =
+          "Thank you, <strong>" + name + "</strong>. Your expert assessment has been submitted and the detailed competency report has been sent to the evaluation team.<br><br>" +
+          "<span style='color:#64748b;font-size:13px'>You may now close this window.</span>";
+      } catch (e) {
+        document.getElementById("endTitle").textContent = "Submission Complete";
+        document.getElementById("endMsg").textContent = "Your responses have been recorded. You may close this window.";
+      }
+    }
+
+    // ─── TAB SWITCH DETECTION (STRICT) ───
+    document.addEventListener("visibilitychange", () => {
+      if (!testActive) return;
+      if (document.hidden) {
+        tabSwitchCount++;
+        const warning = document.getElementById("tabWarning");
+        if (tabSwitchCount >= MAX_TAB_SWITCHES) {
+          document.getElementById("tabSwitchMsg").textContent = `VIOLATION: ${tabSwitchCount} tab switches detected - auto-submitting assessment now`;
+          warning.classList.add("show");
+          setTimeout(() => {
+            warning.classList.remove("show");
+            submitTest();
+          }, 2000);
+        } else {
+          document.getElementById("tabSwitchMsg").textContent = `Warning ${tabSwitchCount}/${MAX_TAB_SWITCHES} - test will auto-submit at ${MAX_TAB_SWITCHES} switches`;
+          warning.classList.add("show");
+        }
+      } else {
+        if (tabSwitchCount < MAX_TAB_SWITCHES) {
+          setTimeout(() => {
+            document.getElementById("tabWarning").classList.remove("show");
+          }, 2500);
+        }
+      }
+    });
+
+    // Disable right-click
+    document.addEventListener("contextmenu", (e) => {
+      if (testActive) e.preventDefault();
+    });
+
+    // Disable copy/paste/select-all/view-source
+    document.addEventListener("keydown", (e) => {
+      if (!testActive) return;
+      if ((e.ctrlKey || e.metaKey) && ["c", "v", "u", "a", "s", "p"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
