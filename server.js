@@ -261,6 +261,21 @@ const expertQuestions = [
   { id: "XCL1", category: "Case Law – Landmark Judgment", domain: "Case Law",
     question: "In the landmark Supreme Court judgment of Vodafone International Holdings BV v. Union of India (2012), the core issue was whether capital gains tax could be levied in India on the transfer of shares of a Cayman Islands company (CGP Investments) by a Netherlands entity (Vodafone) to another foreign entity, where the underlying asset was a 67% indirect interest in Hutchison Essar (an Indian company). The Supreme Court's ruling and its significance for corporate structuring were:",
     options: ["A) The Supreme Court ruled in favor of Vodafone — holding that India cannot tax indirect transfers of capital assets; the transaction was a transfer of shares of a foreign company outside India, and the Revenue cannot 'look through' legitimate corporate structures to tax the transfer; this led to the Government introducing retrospective amendment via Section 9(1)(i) Explanation 5 in the Finance Act 2012 to override the judgment", "B) The Supreme Court ruled in favor of the Revenue — holding that since the underlying value was derived from Indian assets (Hutchison Essar), India had the right to tax the capital gains regardless of the offshore structure; Vodafone was directed to pay Rs.11,000 Cr in capital gains tax", "C) The Supreme Court declared the matter as non-justiciable — ruling that international tax disputes between two foreign entities regarding Indian assets must be resolved through the Mutual Agreement Procedure (MAP) under the India-Netherlands DTAA, not through Indian courts", "D) The Supreme Court applied GAAR provisions (retroactively) to pierce the corporate veil and held that the Cayman Islands structure was a sham designed solely for tax avoidance — ordering Vodafone to pay tax plus 200% penalty under the anti-avoidance provisions"], correct: "A" },
+
+  // ═══════════════════════════════════════════════════════════════
+  // DOMAIN 8: REASONING & ANALYTICAL (3 questions)
+  // ═══════════════════════════════════════════════════════════════
+  { id: "XR1", category: "Analytical Reasoning", domain: "Reasoning & Analytical",
+    question: "A CA firm is auditing four subsidiaries (P, Q, R, S) of a group. The following constraints apply: (1) The partner who audits P cannot audit R. (2) Q must be audited before S. (3) The partner who audits S must also audit either P or Q. (4) R and Q cannot be audited by the same partner. If Partner X audits Q, which of the following must be true?",
+    options: ["A) Partner X must also audit S, because S requires the same partner as P or Q (constraint 3), and since X audits Q, X satisfies that condition; additionally, Q before S (constraint 2) is naturally met within X's sequence", "B) Partner X must also audit P, because the partner auditing Q must audit all subsidiaries that Q has intercompany transactions with under SA 600", "C) Partner X cannot audit S, because auditing both Q and S would violate the rotation requirements under the Companies Act 2013 Section 139(2)", "D) Partner X must audit R as well, because constraints only restrict P-R pairing and Q-R pairing is permitted under all four constraints"], correct: "A" },
+
+  { id: "XR2", category: "Logical Reasoning", domain: "Reasoning & Analytical",
+    question: "Five companies (A through E) report the following financial metrics. A has the highest revenue but lowest profit margin. B has higher ROCE than C but lower than D. E's debt-to-equity ratio is exactly twice that of C. D has the second-highest revenue. C's profit margin is higher than D's but lower than E's. If an investor wants to pick exactly two companies such that: (i) at least one has above-median profit margin, and (ii) the combined debt exposure is minimized, which pair should be selected?",
+    options: ["A) D and B - D has the second-highest revenue with decent ROCE (higher than B's is wrong - B has lower ROCE than D), and B's debt position combined with D gives the lowest combined debt since E has twice C's debt ratio, making E expensive on debt; meanwhile D and B together ensure at least one above-median margin through B", "B) B and E - because E has the highest profit margin (satisfying condition i) and B has moderate metrics, but this ignores that E has twice C's debt ratio making combined debt exposure high", "C) A and C - because A's highest revenue offsets C's moderate metrics, but A has the lowest profit margin so neither may be above median, violating condition (i)", "D) D and E - because both have strong individual metrics, but E's debt-to-equity at twice C's level means combined debt exposure is not minimized"], correct: "A" },
+
+  { id: "XR3", category: "Data Interpretation", domain: "Reasoning & Analytical",
+    question: "An automobile dealer's quarterly data shows: Q1 - 120 units sold, Rs.2.4 Cr revenue, 8% margin; Q2 - 150 units sold, Rs.3.3 Cr revenue, 10% margin; Q3 - 90 units sold, Rs.2.07 Cr revenue, 12% margin; Q4 - 180 units sold, Rs.3.42 Cr revenue, 5% margin. The dealer claims that despite Q4 having the highest volume, the business performed best in Q2 when considering absolute profit contribution. What is the correct analysis?",
+    options: ["A) The claim is correct - Q2 absolute profit is Rs.33 Lakhs (Rs.3.3 Cr x 10%), which is the highest; Q1 gives Rs.19.2L, Q3 gives Rs.24.84L, and Q4 gives only Rs.17.1L despite highest volume, because the severely compressed 5% margin on Q4's high revenue yields less absolute profit than Q2's balanced volume-margin combination", "B) The claim is incorrect - Q4 absolute profit is Rs.34.2 Lakhs (Rs.3.42 Cr x 10%), the highest, because the 5% margin figure is the dealer margin and the actual profit includes manufacturer incentives of 5% making effective margin 10%", "C) The claim is incorrect - Q3 has the highest absolute profit at Rs.37.26 Lakhs because the 12% margin applied to 90 premium units generates more value than volume-driven quarters", "D) The claim is partially correct - Q2 and Q4 have identical absolute profits of Rs.33 Lakhs each because the revenue-margin trade-off perfectly balances at these two points"], correct: "A" },
 ];
 
 function shuffle(arr) {
@@ -293,9 +308,10 @@ app.post("/api/check-attempt", (req, res) => {
 // Guarantees: 1 case law question + 2-3 automobile questions + rest from other domains
 app.post("/api/questions", (req, res) => {
   const caseLaw = expertQuestions.filter(q => q.domain === "Case Law");
+  const reasoningQs = shuffle(expertQuestions.filter(q => q.domain === "Reasoning & Analytical")).slice(0, 2);
   const autoQs = shuffle(expertQuestions.filter(q => q.domain === "Automobile Industry")).slice(0, 3);
-  const otherQs = shuffle(expertQuestions.filter(q => q.domain !== "Case Law" && q.domain !== "Automobile Industry"));
-  const selected = [...caseLaw, ...autoQs, ...otherQs.slice(0, 25 - caseLaw.length - autoQs.length)];
+  const otherQs = shuffle(expertQuestions.filter(q => q.domain !== "Case Law" && q.domain !== "Automobile Industry" && q.domain !== "Reasoning & Analytical"));
+  const selected = [...caseLaw, ...reasoningQs, ...autoQs, ...otherQs.slice(0, 25 - caseLaw.length - reasoningQs.length - autoQs.length)];
   const shuffled = shuffle(selected);
   const questions = shuffled.map((q, i) => {
     const { correct, ...rest } = q;
@@ -317,7 +333,8 @@ const domainGroups = {
   "Strategic Advisory": ["Valuation", "Restructuring", "M&A Advisory", "Corporate Governance", "Working Capital & Treasury", "Startup & Fund Raising", "Regulatory Compliance", "Business Strategy"],
   "Professional Judgment": ["Professional Ethics", "Leadership & Team Management", "Client Relationship", "Conflict Resolution", "Mentoring & Knowledge Transfer", "Technology & Innovation", "Practice Management"],
   "Automobile Industry": ["Automobile – Revenue & Warranty", "Automobile – Inventory & Costing", "Automobile – GST & Compliance", "Automobile – Cost Audit & Scrappage", "Automobile – EV Transition & Accounting"],
-  "Case Law": ["Case Law – Landmark Judgment"]
+  "Case Law": ["Case Law – Landmark Judgment"],
+  "Reasoning & Analytical": ["Analytical Reasoning", "Logical Reasoning", "Data Interpretation"]
 };
 
 function getDomainForCategory(cat) {
